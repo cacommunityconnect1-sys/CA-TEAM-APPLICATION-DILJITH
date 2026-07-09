@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join My Team — DILJITH S</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f5f7fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: #fff;
+      padding: 60px 20px 48px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #a8b2d8;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      line-height: 1.65;
+    }
+    .badges {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      backdrop-filter: blur(6px);
+    }
+
+    /* PROGRESS */
+    .progress-bar-wrap {
+      background: #e2e8f0;
+      height: 4px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #0f3460, #e94560);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .progress-label {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+      padding: 6px 0 2px;
+      background: #f5f7fa;
+    }
+
+    /* FORM WRAPPER */
+    .form-wrap {
+      max-width: 720px;
+      margin: 32px auto 60px;
+      padding: 0 16px;
+    }
+
+    /* SECTION */
+    .section {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      padding: 32px 32px 28px;
+      margin-bottom: 24px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .section-num {
+      background: linear-gradient(135deg, #0f3460, #e94560);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    /* FIELD */
+    .field {
+      margin-bottom: 22px;
+    }
+    .field:last-child { margin-bottom: 0; }
+
+    label.field-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 7px;
+    }
+    .field-num {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #64748b;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      margin-right: 6px;
+    }
+    .required { color: #e94560; margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: #1a1a2e;
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      border-color: #0f3460;
+      box-shadow: 0 0 0 3px rgba(15,52,96,0.1);
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    /* RADIO / CHECKBOX GRID */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 9px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: #334155;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .opt-label:hover { border-color: #0f3460; background: #eff6ff; }
+    .opt-label input[type="radio"],
+    .opt-label input[type="checkbox"] {
+      width: 16px; height: 16px; accent-color: #0f3460; flex-shrink: 0;
+    }
+
+    /* SUBMIT */
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #0f3460, #e94560);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s, transform 0.1s;
+      margin-top: 8px;
+    }
+    .submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    /* SUCCESS */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 70px 24px;
+    }
+    .success-screen.show { display: block; }
+    .success-icon { font-size: 4rem; margin-bottom: 20px; }
+    .success-screen h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 12px; color: #1a1a2e; }
+    .success-screen p { color: #64748b; font-size: 1rem; max-width: 400px; margin: 0 auto; line-height: 1.65; }
+
+    .form-main { display: block; }
+    .form-main.hide { display: none; }
+
+    @media (max-width: 520px) {
+      .section { padding: 22px 18px 20px; }
+      .options-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Join My Team</h1>
+  <p>I'm currently looking for team members who can contribute on a part-time basis alongside their studies, articleship, job, or other commitments. The time commitment is flexible and will depend on the role.</p>
+  <div class="badges">
+    <span class="badge">⏱ Flexible Hours</span>
+    <span class="badge">🎯 Multiple Roles Open</span>
+    <span class="badge">📚 Part-Time Friendly</span>
+  </div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+<div class="progress-label" id="progressLabel">0 of 25 answered</div>
+
+<div class="form-wrap">
+  <div class="form-main" id="formMain">
+    <form id="appForm" action="https://formspree.io/f/xvzjkrnq" method="POST" novalidate>
+
+      <!-- Section 1 -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">1</div>
+          <div class="section-title">Basic Information</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="field-num">1</span>Full Name <span class="required">*</span></label>
+          <input type="text" name="full_name" placeholder="Your full name" required />
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">2</span>Mobile Number <span class="required">*</span></label>
+          <input type="tel" name="mobile" placeholder="+91 XXXXX XXXXX" required />
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">3</span>Email Address <span class="required">*</span></label>
+          <input type="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">4</span>Place / City <span class="required">*</span></label>
+          <input type="text" name="city" placeholder="Your city or town" required />
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">5</span>Age <span class="required">*</span></label>
+          <input type="number" name="age" placeholder="Your age" min="10" max="99" required />
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">6</span>LinkedIn Profile <span style="color:#94a3b8;font-weight:400">(Optional)</span></label>
+          <input type="url" name="linkedin" placeholder="https://linkedin.com/in/yourprofile" />
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">7</span>Instagram Profile <span style="color:#94a3b8;font-weight:400">(Optional)</span></label>
+          <input type="url" name="instagram" placeholder="https://instagram.com/yourhandle" />
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">2</div>
+          <div class="section-title">Education & Career</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="field-num">8</span>Current Status <span class="required">*</span></label>
+          <div class="options-grid">
+            <label class="opt-label"><input type="radio" name="status" value="School Student" required /> School Student</label>
+            <label class="opt-label"><input type="radio" name="status" value="College Student" /> College Student</label>
+            <label class="opt-label"><input type="radio" name="status" value="CA Foundation" /> CA Foundation</label>
+            <label class="opt-label"><input type="radio" name="status" value="CA Intermediate" /> CA Intermediate</label>
+            <label class="opt-label"><input type="radio" name="status" value="CA Final" /> CA Final</label>
+            <label class="opt-label"><input type="radio" name="status" value="Working Professional" /> Working Professional</label>
+            <label class="opt-label"><input type="radio" name="status" value="Entrepreneur" /> Entrepreneur</label>
+            <label class="opt-label"><input type="radio" name="status" value="Other" /> Other</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">9</span>Current Occupation & Experience (if any)</label>
+          <textarea name="occupation" placeholder="Briefly describe your current role or studies..."></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">10</span>Computer Skills (Select all that apply)</label>
+          <div class="options-grid">
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="MS Excel" /> MS Excel</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="Google Sheets" /> Google Sheets</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="PowerPoint" /> PowerPoint</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="Word" /> Word</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="Canva" /> Canva</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="Photoshop" /> Photoshop</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="Illustrator" /> Illustrator</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="Notion" /> Notion</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="ChatGPT / AI Tools" /> ChatGPT / AI Tools</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="Video Editing Software" /> Video Editing Software</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="Website Building" /> Website Building</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="Basic Coding" /> Basic Coding</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="Advanced Coding" /> Advanced Coding</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="Data Analysis" /> Data Analysis</label>
+            <label class="opt-label"><input type="checkbox" name="computer_skills" value="None" /> None</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">3</div>
+          <div class="section-title">Creative & Professional Skills</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="field-num">11</span>Creative & Professional Skills (Select all that apply)</label>
+          <div class="options-grid">
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Video Editing" /> Video Editing</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Poster Designing" /> Poster Designing</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Graphic Designing" /> Graphic Designing</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Content Writing" /> Content Writing</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Copywriting" /> Copywriting</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Social Media Management" /> Social Media Management</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Photography" /> Photography</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Videography" /> Videography</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Community Management" /> Community Management</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Public Speaking" /> Public Speaking</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Event Management" /> Event Management</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Sales" /> Sales</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Marketing" /> Marketing</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Calling & Communication" /> Calling & Communication</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Networking" /> Networking</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Research" /> Research</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Business Development" /> Business Development</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Operations" /> Operations</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Finance & Accounts" /> Finance & Accounts</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Teaching / Mentoring" /> Teaching / Mentoring</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Website Development" /> Website Development</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="AI Automation" /> AI Automation</label>
+            <label class="opt-label"><input type="checkbox" name="creative_skills" value="Other" /> Other</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">12</span>Other Skills (Anything not listed above)</label>
+          <textarea name="other_skills" placeholder="Any other skills you'd like to mention..."></textarea>
+        </div>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">4</div>
+          <div class="section-title">Teaching & Mentoring Skills</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="field-num">13</span>Do you have teaching or mentoring experience? <span class="required">*</span></label>
+          <div class="options-grid">
+            <label class="opt-label"><input type="radio" name="teaching_exp" value="Yes, I have taught or mentored before" required /> Yes, I have taught or mentored before</label>
+            <label class="opt-label"><input type="radio" name="teaching_exp" value="No, but I'm interested in it" /> No, but I'm interested in it</label>
+            <label class="opt-label"><input type="radio" name="teaching_exp" value="Not yet, but willing to develop this skill" /> Not yet, but willing to develop this skill</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">14</span>Core Areas in Teaching / Mentoring (Select all that apply)</label>
+          <div class="options-grid">
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="Accounts" /> Accounts</label>
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="Law" /> Law</label>
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="Income Tax" /> Income Tax</label>
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="GST" /> GST</label>
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="Audit" /> Audit</label>
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="Economics" /> Economics</label>
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="Costing" /> Costing</label>
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="FM (Financial Management)" /> FM (Financial Management)</label>
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="SM (Strategic Management)" /> SM (Strategic Management)</label>
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="SFM" /> SFM</label>
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="FR (Financial Reporting)" /> FR (Financial Reporting)</label>
+            <label class="opt-label"><input type="checkbox" name="teaching_areas" value="Other" /> Other</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">15</span>Brief Description of Your Teaching Experience <span style="color:#94a3b8;font-weight:400">(Optional)</span></label>
+          <textarea name="teaching_desc" placeholder="Describe your experience in teaching or mentoring..."></textarea>
+        </div>
+      </div>
+
+      <!-- Section 5 -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">5</div>
+          <div class="section-title">Interest Areas</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="field-num">16</span>Which areas would you like to work in? <span class="required">*</span></label>
+          <div class="options-grid">
+            <label class="opt-label"><input type="checkbox" name="interest_areas" value="Content Creation" /> Content Creation</label>
+            <label class="opt-label"><input type="checkbox" name="interest_areas" value="Community Building" /> Community Building</label>
+            <label class="opt-label"><input type="checkbox" name="interest_areas" value="Events" /> Events</label>
+            <label class="opt-label"><input type="checkbox" name="interest_areas" value="Startup Projects" /> Startup Projects</label>
+            <label class="opt-label"><input type="checkbox" name="interest_areas" value="Education Initiatives" /> Education Initiatives</label>
+            <label class="opt-label"><input type="checkbox" name="interest_areas" value="Social Media" /> Social Media</label>
+            <label class="opt-label"><input type="checkbox" name="interest_areas" value="Marketing" /> Marketing</label>
+            <label class="opt-label"><input type="checkbox" name="interest_areas" value="Technology" /> Technology</label>
+            <label class="opt-label"><input type="checkbox" name="interest_areas" value="Operations" /> Operations</label>
+            <label class="opt-label"><input type="checkbox" name="interest_areas" value="Business Development" /> Business Development</label>
+            <label class="opt-label"><input type="checkbox" name="interest_areas" value="Teaching & Mentoring" /> Teaching & Mentoring</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6 -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">6</div>
+          <div class="section-title">Commitment & Expectations</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="field-num">17</span>How many hours can you contribute per week? <span class="required">*</span></label>
+          <div class="options-grid">
+            <label class="opt-label"><input type="radio" name="hours" value="Less than 2 Hours" required /> Less than 2 Hours</label>
+            <label class="opt-label"><input type="radio" name="hours" value="2–5 Hours" /> 2–5 Hours</label>
+            <label class="opt-label"><input type="radio" name="hours" value="5–10 Hours" /> 5–10 Hours</label>
+            <label class="opt-label"><input type="radio" name="hours" value="10–20 Hours" /> 10–20 Hours</label>
+            <label class="opt-label"><input type="radio" name="hours" value="More than 20 Hours" /> More than 20 Hours</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">18</span>Are you looking for: (Select all that apply)</label>
+          <div class="options-grid">
+            <label class="opt-label"><input type="checkbox" name="looking_for" value="Learning Opportunities" /> Learning Opportunities</label>
+            <label class="opt-label"><input type="checkbox" name="looking_for" value="Networking" /> Networking</label>
+            <label class="opt-label"><input type="checkbox" name="looking_for" value="Internship Experience" /> Internship Experience</label>
+            <label class="opt-label"><input type="checkbox" name="looking_for" value="Volunteer Experience" /> Volunteer Experience</label>
+            <label class="opt-label"><input type="checkbox" name="looking_for" value="Paid Opportunities" /> Paid Opportunities</label>
+            <label class="opt-label"><input type="checkbox" name="looking_for" value="Business Partnership" /> Business Partnership</label>
+            <label class="opt-label"><input type="checkbox" name="looking_for" value="Long-Term Team Role" /> Long-Term Team Role</label>
+            <label class="opt-label"><input type="checkbox" name="looking_for" value="Teaching Experience" /> Teaching Experience</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">19</span>How soon can you start? <span class="required">*</span></label>
+          <div class="options-grid">
+            <label class="opt-label"><input type="radio" name="start_time" value="Immediately" required /> Immediately</label>
+            <label class="opt-label"><input type="radio" name="start_time" value="Within 1 Week" /> Within 1 Week</label>
+            <label class="opt-label"><input type="radio" name="start_time" value="Within 1 Month" /> Within 1 Month</label>
+            <label class="opt-label"><input type="radio" name="start_time" value="More than 1 Month" /> More than 1 Month</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">20</span>Expected Monthly Compensation (if applicable)</label>
+          <div class="options-grid">
+            <label class="opt-label"><input type="radio" name="compensation" value="Not expecting compensation currently" /> Not expecting compensation currently</label>
+            <label class="opt-label"><input type="radio" name="compensation" value="₹5,000 – ₹10,000" /> ₹5,000 – ₹10,000</label>
+            <label class="opt-label"><input type="radio" name="compensation" value="₹10,000 – ₹20,000" /> ₹10,000 – ₹20,000</label>
+            <label class="opt-label"><input type="radio" name="compensation" value="₹20,000+" /> ₹20,000+</label>
+            <label class="opt-label"><input type="radio" name="compensation" value="Depends on role and responsibilities" /> Depends on role and responsibilities</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 7 -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">7</div>
+          <div class="section-title">Personality Fit</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="field-num">21</span>Why do you want to work with me? <span class="required">*</span></label>
+          <textarea name="why_work" placeholder="Tell us what draws you to DILJITH S and this team..." required></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">22</span>Tell us about a project, achievement, or initiative you're proud of <span class="required">*</span></label>
+          <textarea name="proud_of" placeholder="Share something you've built, done, or achieved..." required></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">23</span>What excites you the most? <span class="required">*</span></label>
+          <textarea name="excites" placeholder="What kind of work, opportunity, or challenge excites you?" required></textarea>
+        </div>
+      </div>
+
+      <!-- Section 8 -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">8</div>
+          <div class="section-title">Final Questions</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="field-num">24</span>Ideal role if selected <span class="required">*</span></label>
+          <input type="text" name="ideal_role" placeholder="What role would you like to take on?" required />
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">25</span>Portfolio / Proof of Work (link, if any)</label>
+          <input type="url" name="portfolio" placeholder="https://your-portfolio-or-drive-link.com" />
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">26</span>How did you find me? <span class="required">*</span></label>
+          <div class="options-grid">
+            <label class="opt-label"><input type="radio" name="source" value="Instagram" required /> Instagram</label>
+            <label class="opt-label"><input type="radio" name="source" value="LinkedIn" /> LinkedIn</label>
+            <label class="opt-label"><input type="radio" name="source" value="WhatsApp" /> WhatsApp</label>
+            <label class="opt-label"><input type="radio" name="source" value="Friend Referral" /> Friend Referral</label>
+            <label class="opt-label"><input type="radio" name="source" value="Event" /> Event</label>
+            <label class="opt-label"><input type="radio" name="source" value="Community Member" /> Community Member</label>
+            <label class="opt-label"><input type="radio" name="source" value="Other" /> Other</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="field-num">27</span>Anything else you'd like us to know? <span style="color:#94a3b8;font-weight:400">(Optional)</span></label>
+          <textarea name="anything_else" placeholder="Any additional information you'd like to share..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Application →</button>
+        <p class="form-note">All responses are confidential. We'll reach out within 5–7 working days if there's a fit.<br>Thank you for your interest!</p>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Success Screen -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">🎉</div>
+    <h2>Application Submitted!</h2>
+    <p>Thank you for your interest in joining DILJITH S's team. I'll review your application and reach out within 5–7 working days if there's a great fit.</p>
+  </div>
+</div>
+
+<script>
+  // Progress tracking
+  const form = document.getElementById('appForm');
+  const progressBar = document.getElementById('progressBar');
+  const progressLabel = document.getElementById('progressLabel');
+  const total = 25;
+
+  function countAnswered() {
+    const fields = new Set();
+    form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"]').forEach(el => {
+      if (el.value.trim()) fields.add(el.name);
+    });
+    form.querySelectorAll('textarea').forEach(el => {
+      if (el.value.trim()) fields.add(el.name);
+    });
+    form.querySelectorAll('input[type="radio"]:checked').forEach(el => fields.add(el.name));
+    form.querySelectorAll('input[type="checkbox"]:checked').forEach(el => fields.add(el.name));
+    return fields.size;
+  }
+
+  function updateProgress() {
+    const answered = Math.min(countAnswered(), total);
+    const pct = (answered / total) * 100;
+    progressBar.style.width = pct + '%';
+    progressLabel.textContent = answered + ' of ' + total + ' answered';
+  }
+
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+
+  // Submit via Formspree
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Submitting…';
+    btn.disabled = true;
+
+    const data = new FormData(form);
+    // Add recipient email
+    data.append('_replyto', 'cacommunityconnect1@gmail.com');
+
+    try {
+      const res = await fetch('https://formspree.io/f/xvzjkrnq', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        document.getElementById('formMain').classList.add('hide');
+        document.getElementById('successScreen').classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        btn.textContent = 'Submit Application →';
+        btn.disabled = false;
+        alert('Something went wrong. Please try again.');
+      }
+    } catch (err) {
+      btn.textContent = 'Submit Application →';
+      btn.disabled = false;
+      alert('Network error. Please check your connection and try again.');
+    }
+  });
+</script>
+</body>
+</html>
